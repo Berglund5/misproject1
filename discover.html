@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover why University of Minnesota Duluth is the perfect place for your education and adventure">
+    <title>Discover UMD | Tyler Berglund</title>
+    <link rel="stylesheet" href="CSS/minimal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <script src="js/minimal.js" defer></script>
+    <style>
+        /* UMD Colors */
+        :root {
+            --umd-maroon: #7A0019;
+            --umd-gold: #FFB71B;
+            --umd-dark: #333333;
+            --umd-light: #F9F7F6;
+        }
+        
+        .hero-discover {
+            background: linear-gradient(135deg, var(--umd-maroon) 0%, #8B1F1F 100%);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-discover::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--umd-gold);
+        }
+        
+        .hero-discover h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero-discover p {
+            font-size: 1.4rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .campus-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        @media (min-width: 1200px) {
+            .campus-gallery {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .campus-image {
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 16/9;
+        }
+        
+        .campus-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .campus-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .image-description {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 1rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .campus-image:hover .image-description {
+            transform: translateY(0);
+        }
+        
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .reason-card {
+            background: var(--umd-light);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 4px solid var(--umd-maroon);
+        }
+        
+        .reason-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+        }
+        
+        .reason-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: #1e3a8a;
+        }
+        
+        .reason-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .reason-card p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+        
+        .reason-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .reason-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #555;
+        }
+        
+        .reason-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: bold;
+        }
+        
+        .stats-section {
+            background: #f8f9fa;
+            padding: 3rem 0;
+            margin: 3rem 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 1.5rem;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            background: white;
+            color: #1e3a8a;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-discover h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-discover p {
+                font-size: 1.1rem;
+            }
+            
+            .reason-card {
+                padding: 2rem;
+            }
+            
+            .reason-icon {
+                font-size: 2.5rem;
+            }
+        }
+        </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo">TB</a>
+                <div class="nav-links">
+                    <a href="#campus" class="nav-link">Campus</a>
+                    <a href="#life" class="nav-link">Student Life</a>
+                    <a href="#location" class="nav-link">Location</a>
+                    <a href="#athletics" class="nav-link">Athletics</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-discover">
+        <div class="container">
+            <h1>Discover UMD</h1>
+            <p>Experience the perfect blend of academic excellence and natural beauty at the University of Minnesota Duluth</p>
+        </div>
+    </section>
+
+    <section id="campus" class="section">
+        <div class="container">
+            <h2>Our Beautiful Campus</h2>
+            <div class="campus-gallery">
+                <div class="campus-image">
+                    <img src="images/umd/aerial_view_umd_campus.png" alt="Aerial view of UMD campus" loading="lazy">
+                    <p class="image-description">Aerial view of the beautiful UMD campus</p>
+                </div>
+                <div class="campus-image">
+                    <img src="images/umd/download.jpeg" alt="UMD Campus Building" loading="lazy">
+                    <p class="image-description">Modern campus facilities</p>
+                </div>
+                <div class="campus-image">
+                    <img src="images/umd/download (1).jpeg" alt="Campus Architecture" loading="lazy">
+                    <p class="image-description">Inspiring campus architecture</p>
+                </div>
+            </div>
+            <p class="section-description">UMD's campus combines modern architecture with natural surroundings, creating an inspiring environment for learning and growth.</p>
+        </div>
+    </section>
+
+    <section id="life" class="section bg-light">
+        <div class="container">
+            <h2>Student Life</h2>
+            <div class="campus-gallery" style="margin-bottom: 3rem;">
+                <div class="campus-image">
+                    <img src="images/umd/download (2).jpeg" alt="Student Community" loading="lazy">
+                    <p class="image-description">Vibrant campus community</p>
+                </div>
+            </div>
+            <div class="reasons-grid">
+                <div class="reason-card">
+                    <h3>Vibrant Community</h3>
+                    <p>Join a diverse community of over 11,000 students from across the globe, creating a rich cultural environment for learning and growth.</p>
+                </div>
+                <div class="reason-card">
+                    <h3>Student Organizations</h3>
+                    <p>Choose from over 250 student organizations, ensuring you'll find your perfect fit for extracurricular involvement.</p>
+                </div>
+                <div class="reason-card">
+                    <h3>Campus Housing</h3>
+                    <p>Experience comfortable on-campus living with modern amenities and a supportive residential community.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="location" class="section">
+        <div class="container">
+            <h2>Location</h2>
+            <div class="campus-gallery">
+                <div class="campus-image">
+                    <img src="images/umd/aerial_view_umd_campus.png" alt="UMD Campus Location" loading="lazy">
+                    <p class="image-description">Beautiful UMD campus location</p>
+                </div>
+            </div>
+            <p class="section-description">Nestled on the hills overlooking Lake Superior, UMD offers stunning views and access to outdoor recreation year-round.</p>
+        </div>
+    </section>
+
+    <section id="athletics" class="section bg-light">
+        <div class="container">
+            <h2>Bulldog Athletics</h2>
+            <div class="campus-gallery">
+                <div class="campus-image">
+                    <img src="images/umd/download (3).jpeg" alt="UMD Hockey" loading="lazy">
+                    <p class="image-description">Legendary Division I Hockey program</p>
+                </div>
+                <div class="campus-image">
+                    <img src="images/umd/download (4).jpeg" alt="Football Stadium" loading="lazy">
+                    <p class="image-description">UMD Football at Malosky Stadium</p>
+                </div>
+                <div class="campus-image">
+                    <img src="images/umd/download (5).jpeg" alt="Athletics" loading="lazy">
+                    <p class="image-description">Division II Athletics Excellence</p>
+                </div>
+                <div class="campus-image">
+                    <img src="images/umd/download (6).jpeg" alt="Sports Events" loading="lazy">
+                    <p class="image-description">Competitive Bulldog sports programs</p>
+                </div>
+                <div class="campus-image">
+                    <img src="images/umd/IMG_4715.webp" alt="Athletic Facilities" loading="lazy">
+                    <p class="image-description">State-of-the-art athletic facilities</p>
+                </div>
+            </div>
+            <div class="reasons-grid">
+                <div class="reason-card">
+                    <h3>Division I Hockey</h3>
+                    <p>Home to the legendary Bulldog Hockey program with multiple national championships.</p>
+                </div>
+                <div class="reason-card">
+                    <h3>Division II Excellence</h3>
+                    <p>Competitive NCAA Division II programs in football, basketball, volleyball, and more.</p>
+                </div>
+                <div class="reason-card">
+                    <h3>State-of-the-Art Facilities</h3>
+                    <p>Train and compete in modern facilities including AMSOIL Arena and Malosky Stadium.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Tyler Berglund | Images courtesy of UMD</p>
+        </div>
+    </footer>
+
+    <main>
+        <section class="hero-discover">
+            <div class="container">
+                <h1>Why Choose UMD?</h1>
+                <p>Discover the unique advantages of studying at the University of Minnesota Duluth and living in this beautiful lakeside city</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="reasons-grid">
+                    <div class="reason-card">
+                        <div class="reason-icon">🎓</div>
+                        <h3>Academic Excellence</h3>
+                        <p>UMD offers top-tier education with small class sizes, dedicated faculty, and hands-on learning opportunities.</p>
+                        <ul class="reason-list">
+                            <li>Student-to-faculty ratio of 19:1</li>
+                            <li>Over 200 academic programs</li>
+                            <li>Strong research opportunities</li>
+                            <li>Internship and co-op programs</li>
+                        </ul>
+                    </div>
+
+                    <div class="reason-card">
+                        <div class="reason-icon">🏔️</div>
+                        <h3>Natural Beauty</h3>
+                        <p>Duluth's stunning location on Lake Superior provides endless outdoor recreation and breathtaking scenery.</p>
+                        <ul class="reason-list">
+                            <li>Lake Superior shoreline</li>
+                            <li>Superior Hiking Trail access</li>
+                            <li>Four distinct seasons</li>
+                            <li>Northern Lights viewing</li>
+                        </ul>
+                    </div>
+
+                    <div class="reason-card">
+                        <div class="reason-icon">💰</div>
+                        <h3>Affordable Education</h3>
+                        <p>Get exceptional value with competitive tuition rates and numerous scholarship opportunities.</p>
+                        <ul class="reason-list">
+                            <li>Lower cost of living</li>
+                            <li>Generous financial aid</li>
+                            <li>Work-study programs</li>
+                            <li>Scholarship opportunities</li>
+                        </ul>
+                    </div>
+
+                    <div class="reason-card">
+                        <div class="reason-icon">🏙️</div>
+                        <h3>Vibrant Community</h3>
+                        <p>Duluth offers a perfect blend of small-town charm and urban amenities with a thriving arts and culture scene.</p>
+                        <ul class="reason-list">
+                            <li>Historic downtown district</li>
+                            <li>Local breweries and restaurants</li>
+                            <li>Music and arts festivals</li>
+                            <li>Friendly, welcoming community</li>
+                        </ul>
+                    </div>
+
+                    <div class="reason-card">
+                        <div class="reason-icon">🚀</div>
+                        <h3>Career Opportunities</h3>
+                        <p>Strong connections to local industries and proximity to Minneapolis-St. Paul provide excellent career prospects.</p>
+                        <ul class="reason-list">
+                            <li>Healthcare and medical research</li>
+                            <li>Technology and engineering</li>
+                            <li>Aviation and aerospace</li>
+                            <li>Environmental and sustainability</li>
+                        </ul>
+                    </div>
+
+                    <div class="reason-card">
+                        <div class="reason-icon">🌊</div>
+                        <h3>Outdoor Lifestyle</h3>
+                        <p>From skiing and snowboarding to sailing and hiking, Duluth offers year-round outdoor activities.</p>
+                        <ul class="reason-list">
+                            <li>World-class skiing at Spirit Mountain</li>
+                            <li>Sailing and water sports</li>
+                            <li>Mountain biking trails</li>
+                            <li>Ice climbing and winter sports</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: 2rem;">UMD by the Numbers</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">11,000+</div>
+                        <div class="stat-label">Students</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label">Academic Programs</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">19:1</div>
+                        <div class="stat-label">Student-Faculty Ratio</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">$25K</div>
+                        <div class="stat-label">Average Annual Cost</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <h2>Ready to Start Your UMD Journey?</h2>
+                <p>Join thousands of students who have chosen UMD for their education and adventure</p>
+                <a href="https://www.d.umn.edu/" class="cta-button" target="_blank">Visit UMD Website</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2025 Tyler Berglund</p>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">LinkedIn</a>
+                    <a href="#" class="footer-link">GitHub</a>
+                    <a href="#" class="footer-link">Twitter</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
